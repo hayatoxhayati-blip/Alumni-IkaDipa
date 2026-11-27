@@ -37,4 +37,6 @@ CREATE TABLE IF NOT EXISTS alumni (
 INSERT IGNORE INTO jurusan (nama_jurusan) VALUES
 ('Teknik Informatika'),('Sistem Informasi'),('Manajemen'),('Akuntansi'),('Ilmu Komunikasi');
 
--- Akun awal dibuat otomatis saat membuka setup.php. Hapus file setup.php setelah berhasil.
+-- Akun awal dibuat dengan menjalankan `php setup.php` (CLI) atau membuka
+-- setup.php dengan ALLOW_SETUP=1. Password acak akan ditampilkan.
+-- Hapus file setup.php setelah akun admin berhasil dibuat.

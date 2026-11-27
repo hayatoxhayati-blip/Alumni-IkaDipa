@@ -1,42 +1,80 @@
-ALUMNI CONNECT - SISTEM INFORMASI DATABASE ALUMNI
-=================================================
+ALUMNI CONNECT - SISTEM INFORMASI DATABASE ALUMNI (IKADIPA)
+============================================================
 
 TEKNOLOGI
-- PHP 8.x (PDO)
+- PHP 8.x (PDO MySQL)
 - MySQL / MariaDB
 - HTML, CSS, JavaScript
-- Laragon
+- Laragon (lokal) / Apache atau Nginx (produksi)
 
-CARA MENJALANKAN
-1. Ekstrak folder alumni-system ke C:\laragon\www\
-2. Buka Laragon, klik Start All.
-3. Buka http://localhost/phpmyadmin
-4. Import file database/db_alumni.sql. File ini membuat database db_alumni beserta tabel-tabelnya.
-5. Pastikan pengaturan database di config/database.php sesuai Laragon (default: host 127.0.0.1, user root, password kosong).
-6. Buka http://localhost/alumni-system/setup.php untuk membuat akun admin awal.
-7. Setelah akun dibuat, HAPUS file setup.php demi keamanan.
-8. Buka http://localhost/alumni-system/
+============================================================
+A. MENJALANKAN LOKAL (LARAGON)
+============================================================
+1. Letakkan folder project di C:\laragon\www\Alumni-IkaDipa
+2. Nyalakan Laragon (Start All).
+3. Buka http://localhost/phpmyadmin, import database/db_alumni.sql.
+4. Format database.php sudah sesuai Laragon (127.0.0.1 / root / password kosong).
+5. Buat akun admin lewat CLI:  php setup.php
+   Password acak akan ditampilkan di terminal. Simpan baik-baik.
+   (Alternatif: set ALLOW_SETUP=1 lalu buka http://localhost/Alumni-IkaDipa/setup.php)
+6. HAPUS file setup.php setelah akun dibuat.
+7. Buka http://localhost/Alumni-IkaDipa/
+8. Login admin, lalu ubah password di menu Pengaturan.
 
-LOGIN ADMIN AWAL
-Username: admin
-Password: admin123
+============================================================
+B. PASANG DI PRODUKSI (contoh: ikadipa.systemlji.com)
+============================================================
+1. Upload seluruh isi folder project ke document root domain
+   (mis. /www/wwwroot/ikadipa.systemlji.com/).
+2. Buat database di panel hosting (mis. nama db_alumni), lalu import
+   database/db_alumni.sql melalui phpMyAdmin.
+3. Set environment variable di panel hosting / .htaccess / php-fpm pool:
+     DB_HOST = 127.0.0.1      (atau host DB dari hosting)
+     DB_NAME = db_alumni
+     DB_USER = <user database hosting>
+     DB_PASS = <password database hosting>
+   Jika hosting tidak mendukung env variable, edit langsung nilai default
+   di config/database.php. Jangan biarkan user root + password kosong.
+4. Akses https://domain/setup.php hanya dengan ALLOW_SETUP=1, atau lebih
+   aman: jalankan `php setup.php` via terminal/aaPanel Terminal.
+   Simpan password acak yang muncul, lalu HAPUS file setup.php.
+5. Pastikan folder assets/uploads dapat ditulis PHP (chmod 755 atau 775,
+   owner sesuai user PHP-FPM). File .htaccess di root, config/, includes/,
+   dan database/ sudah melindungi file sensitif di Apache.
+6. Untuk Nginx, tambahkan di server block (Apache .htaccess tidak dipakai Nginx):
 
-Segera ubah password melalui menu Pengaturan setelah login.
+     location ~ ^/(config|includes|database)/ { deny all; }
+     location ~ \.(sql|txt|md|log)$ { deny all; }
+     location = /setup.php { deny all; }
+     location / { try_files $uri $uri/ /index.php?$query_string; }
 
-FITUR
-- Beranda dan direktori alumni publik
-- Pencarian alumni dan filter jurusan
-- Registrasi alumni publik dengan status Menunggu
+7. Aktifkan SSL/HTTPS di panel hosting, lalu pastikan situs tidak dalam
+   kondisi "stopped" (aaPanel: Website -> site -> Start).
+8. di hosting, matikan display_errors (sudah diatur di .htaccess untuk Apache;
+   untuk Nginx set di php.ini / php-fpm: display_errors = Off).
+
+============================================================
+C. FITUR
+============================================================
+- Beranda & direktori alumni publik (pencarian + filter jurusan)
+- Registrasi alumni publik (status Menunggu, diverifikasi admin)
 - Detail profil alumni
-- Login/logout admin dengan password_hash dan session
+- Login/logout admin (password_hash + session regenerasi)
 - Dashboard statistik
-- CRUD data alumni dan upload foto
-- Verifikasi pendaftaran alumni
-- CRUD jurusan (tambah/hapus)
-- Laporan dan cetak melalui browser
+- CRUD data alumni + upload foto (JPG/PNG/WEBP, maks 2 MB)
+- Verifikasi pendaftaran, CRUD jurusan
+- Laporan & cetak lewat browser
 
-CATATAN
-- Ini merupakan starter project untuk pengembangan dan demonstrasi lokal.
-- Sebelum dipakai secara online/produksi, tambahkan CSRF protection, pembatasan percobaan login, validasi upload lebih ketat, audit log, backup database, dan HTTPS.
-- Fitur ekspor Excel/PDF belum ditambahkan; halaman laporan mendukung cetak browser.
-- Folder assets/uploads harus dapat ditulisi oleh PHP.
+============================================================
+D. KEAMANAN YANG SUDAH DITERAPKAN
+============================================================
+- CSRF token di semua form & aksi ubah data (verify/delete/logout)
+- Upload foto: cek MIME + getimagesize + batas ukuran + nama acak
+- Session cookie: httponly, samesite=Lax, secure saat HTTPS
+- Detail error database tidak ditampilkan ke pengunjung (ditulis ke log)
+- setup.php hanya bisa diakses via CLI atau dengan ALLOW_SETUP=1
+- .htaccess/aturan Nginx memblokir akses langsung ke file sensitif
+
+CATATAN: ubah password admin bawaan segera setelah install. Folder
+assets/uploads harus dapat ditulisi oleh PHP. Ekspor Excel/PDF belum
+tersedia; laporan mendukung cetak dari browser.

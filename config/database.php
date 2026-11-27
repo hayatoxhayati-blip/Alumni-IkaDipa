@@ -1,9 +1,14 @@
 <?php
-$host = '127.0.0.1';
-$db   = 'db_alumni';
-$user = 'root';
-$pass = '';
+// Konfigurasi database.
+// Untuk produksi, set environment variable DB_HOST, DB_NAME, DB_USER, DB_PASS
+// di panel hosting (atau edit nilai default di bawah).
+$host = getenv('DB_HOST') ?: '127.0.0.1';
+$db   = getenv('DB_NAME') ?: 'db_alumni';
+$user = getenv('DB_USER') ?: 'root';
+$passEnv = getenv('DB_PASS');
+$pass = $passEnv === false ? '' : $passEnv;
 $charset = 'utf8mb4';
+
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -13,6 +18,8 @@ $options = [
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
 } catch (PDOException $e) {
+    // Jangan tampilkan detail koneksi ke pengunjung; simpan di log server.
+    error_log('Koneksi database gagal: ' . $e->getMessage());
     http_response_code(500);
-    exit('Koneksi database gagal. Pastikan MySQL Laragon aktif dan database db_alumni sudah diimpor. Detail: ' . htmlspecialchars($e->getMessage()));
+    exit('Koneksi database gagal. Hubungi administrator sistem.');
 }
