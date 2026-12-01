@@ -71,7 +71,7 @@ function show_flash() {
     }
 }
 
-/* ---------- Upload foto ---------- */
+/* ---------- Upload foto alumni ---------- */
 function handle_photo_upload($field, $current = null) {
     $current = $current ?: null;
     if (empty($_FILES[$field]['name'])) return [$current, null];
@@ -106,4 +106,93 @@ function delete_photo($name) {
     if (!$name || preg_match('/[^A-Za-z0-9_.-]/', $name)) return;
     $path = dirname(__DIR__) . '/assets/uploads/' . $name;
     if (is_file($path)) @unlink($path);
+}
+
+/* ---------- Migrasi ringan tabel konten website ---------- */
+require_once __DIR__ . '/schema.php';
+
+/* ---------- Helper konten & tampilan ---------- */
+function konten($kunci, $default = '') {
+    static $cache = [];
+    global $pdo;
+    if (!array_key_exists($kunci, $cache)) {
+        try {
+            $st = $pdo->prepare("SELECT isi FROM konten WHERE kunci=?");
+            $st->execute([$kunci]);
+            $nilai = $st->fetchColumn();
+            $cache[$kunci] = ($nilai !== false && $nilai !== null && $nilai !== '') ? $nilai : $default;
+        } catch (PDOException $e) {
+            $cache[$kunci] = $default;
+        }
+    }
+    return $cache[$kunci];
+}
+
+function tanggal_id($value, $dengan_waktu = false) {
+    if (!$value) return '-';
+    $bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    $waktu = strtotime($value);
+    if (!$waktu) return e($value);
+    $teks = date('j', $waktu) . ' ' . $bulan[(int)date('n', $waktu) - 1] . ' ' . date('Y', $waktu);
+    if ($dengan_waktu) $teks .= ' · ' . date('H:i', $waktu) . ' WITA';
+    return $teks;
+}
+
+function ringkas($teks, $panjang = 150) {
+    $teks = trim(strip_tags((string)$teks));
+    if (mb_strlen($teks) <= $panjang) return $teks;
+    return mb_substr($teks, 0, $panjang) . '…';
+}
+
+function upload_gambar($field, $prefix = 'gambar') {
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] !== UPLOAD_ERR_OK) return null;
+    $file = $_FILES[$field];
+    if ($file['size'] > 3 * 1024 * 1024) return null;
+    $izin = ['image/jpeg'=>'jpg', 'image/png'=>'png', 'image/webp'=>'webp', 'image/gif'=>'gif'];
+    $info = @getimagesize($file['tmp_name']);
+    $tipe = $info['mime'] ?? null;
+    if (!$tipe || !isset($izin[$tipe])) return null;
+    $folder = __DIR__ . '/../assets/uploads/';
+    if (!is_dir($folder)) @mkdir($folder, 0755, true);
+    $nama = $prefix . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(4)) . '.' . $izin[$tipe];
+    return move_uploaded_file($file['tmp_name'], $folder . $nama) ? $nama : null;
+}
+
+function upload_media($field, $prefix = 'media') {
+    if (empty($_FILES[$field]) || $_FILES[$field]['error'] !== UPLOAD_ERR_OK) return null;
+    $file = $_FILES[$field];
+    if ($file['size'] > 25 * 1024 * 1024) return null;
+    $izin = [
+        'image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp','image/gif'=>'gif',
+        'video/mp4'=>'mp4','video/webm'=>'webm','video/quicktime'=>'mov','video/x-m4v'=>'m4v'
+    ];
+    $mime = function_exists('mime_content_type') ? mime_content_type($file['tmp_name']) : ($file['type'] ?? '');
+    if (!$mime || !isset($izin[$mime])) return null;
+    $folder = __DIR__ . '/../assets/uploads/';
+    if (!is_dir($folder)) @mkdir($folder, 0755, true);
+    $nama = $prefix . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(4)) . '.' . $izin[$mime];
+    return move_uploaded_file($file['tmp_name'], $folder . $nama) ? $nama : null;
+}
+
+function hapus_gambar($nama) {
+    if (!$nama || str_contains($nama, '://')) return;
+    $path = __DIR__ . '/../assets/uploads/' . basename($nama);
+    if (is_file($path)) @unlink($path);
+}
+
+function catat_kunjungan() {
+    global $pdo;
+    // Satu kali per sesi setiap 2 menit agar refresh tidak menggandakan angka.
+    $sekarang = time();
+    if (!empty($_SESSION['kunjungan_terakhir']) && $sekarang - (int)$_SESSION['kunjungan_terakhir'] < 120) return;
+    $_SESSION['kunjungan_terakhir'] = $sekarang;
+    try {
+        $st = $pdo->prepare("INSERT INTO kunjungan (ip, halaman, created_at) VALUES (?,?,NOW())");
+        $st->execute([
+            $_SERVER['REMOTE_ADDR'] ?? '',
+            basename($_SERVER['SCRIPT_NAME'] ?? 'index.php')
+        ]);
+    } catch (PDOException $e) {
+        // Statistik tidak boleh mengganggu halaman utama.
+    }
 }

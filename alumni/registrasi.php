@@ -12,8 +12,8 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  }catch(PDOException $e){$error=$e->getCode()==='23000'?'NIM tersebut sudah terdaftar.':'Pendaftaran gagal. Periksa kembali data.';}
  }
 }
-$page_title='Registrasi Alumni';$base='../';require __DIR__.'/../includes/header.php';?>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="../index.php"><span class="brand-mark">A</span><span>alumni<span class="brand-light">connect</span><small>ALUMNI NETWORK</small></span></a><nav class="main-nav"><a href="../index.php">Beranda</a><a href="index.php">Direktori Alumni</a><a class="btn btn-small" href="../login.php">Login Admin ↗</a></nav></div></header>
+$page_title='Registrasi Alumni';$base='../';$active='alumni';require __DIR__.'/../includes/header.php';?>
+<?php require __DIR__.'/../includes/site_header.php';?>
 <main class="container"><div class="page-title"><div class="eyebrow">JOIN THE NETWORK</div><h1>Perbarui cerita perjalananmu.</h1><p class="muted">Lengkapi informasi berikut. Profil akan tampil setelah diverifikasi admin.</p></div><div class="form-wrap panel"><?php if($success):?><div class="alert">Pendaftaran berhasil dikirim. Profil menunggu verifikasi administrator.</div><a class="btn" href="index.php">Kembali ke direktori</a><?php else:?><?php if($error):?><div class="alert error"><?=e($error)?></div><?php endif;?><form method="post"><?php csrf_field(); ?><div class="form-grid">
 <div class="form-group"><label>NIM / NIS *</label><input class="field" name="nim" required value="<?=e($_POST['nim']??'')?>"></div><div class="form-group"><label>Nama lengkap *</label><input class="field" name="nama" required value="<?=e($_POST['nama']??'')?>"></div>
 <div class="form-group"><label>Jenis kelamin</label><select class="field" name="jenis_kelamin"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div><div class="form-group"><label>Email</label><input class="field" type="email" name="email"></div>

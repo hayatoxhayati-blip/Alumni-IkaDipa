@@ -78,3 +78,28 @@ D. KEAMANAN YANG SUDAH DITERAPKAN
 CATATAN: ubah password admin bawaan segera setelah install. Folder
 assets/uploads harus dapat ditulisi oleh PHP. Ekspor Excel/PDF belum
 tersedia; laporan mendukung cetak dari browser.
+
+============================================================
+E. MENU WEBSITE TAMBAHAN (DI BERANDA)
+============================================================
+Menu publik: Tentang Kami (Sambutan, Struktur Kepengurusan), Blog,
+Agenda, Pengumuman, Galeri (Foto & Video), Info Lowker, Kontak, dan
+Statistik kunjungan web.
+
+- Tabel-tabel pendukung (konten, struktur_organisasi, blog, agenda,
+  pengumuman, galeri, lowker, pesan_kontak, kunjungan) dibuat otomatis
+  oleh includes/schema.php saat website pertama kali dibuka setelah
+  update, berikut data contohnya. Tidak perlu import SQL manual.
+- Semua form publik dan admin memakai token CSRF.
+- Konten dikelola lewat dashboard admin: menu "KONTEN WEBSITE" ->
+  Konten website (tab Sambutan, Visi & Misi, Struktur, Blog, Agenda,
+  Pengumuman, Galeri, Info Lowker, Info Kontak), serta "Pesan Masuk"
+  untuk pesan dari formulir Kontak.
+- Statistik kunjungan dihitung satu kali per sesi setiap 2 menit
+  (lihat halaman Statistik).
+- Galeri: file diunggah ke assets/uploads/. Untuk video, kolom file
+  juga bisa diisi URL YouTube (embed otomatis).
+
+Catatan instalasi di mesin ini: MySQL Laragon berjalan di port 4400,
+maka config/database.php memakai DB_HOST = 127.0.0.1:4400. Sesuaikan
+kembali jika port database berbeda.

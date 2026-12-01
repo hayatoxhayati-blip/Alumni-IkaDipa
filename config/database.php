@@ -2,7 +2,7 @@
 // Konfigurasi database.
 // Untuk produksi, set environment variable DB_HOST, DB_NAME, DB_USER, DB_PASS
 // di panel hosting (atau edit nilai default di bawah).
-$host = getenv('DB_HOST') ?: '127.0.0.1';
+$host = getenv('DB_HOST') ?: '127.0.0.1:4400'; // port MySQL Laragon di mesin ini
 $db   = getenv('DB_NAME') ?: 'db_alumni';
 $user = getenv('DB_USER') ?: 'root';
 $passEnv = getenv('DB_PASS');

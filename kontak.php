@@ -1,0 +1,51 @@
+<?php
+require_once __DIR__.'/includes/functions.php';
+$page_title='Kontak';$base='';$active='kontak';
+require __DIR__.'/includes/header.php';
+$pesan='';$sukses=false;
+if ($_SERVER['REQUEST_METHOD']==='POST') {
+    require_csrf();
+    $nama=trim($_POST['nama']??'');$email=trim($_POST['email']??'');
+    $subjek=trim($_POST['subjek']??'');$isi=trim($_POST['pesan']??'');
+    if ($nama==='' || $email==='' || $isi==='' || !filter_var($email,FILTER_VALIDATE_EMAIL)) {
+        $pesan='Lengkapi nama, email yang valid, dan isi pesan.';
+    } else {
+        try {
+            $st=$pdo->prepare("INSERT INTO pesan_kontak (nama,email,subjek,pesan,created_at) VALUES (?,?,?,?,NOW())");
+            $st->execute([$nama,$email,$subjek,$isi]);
+            $sukses=true;$pesan='Terima kasih! Pesan Anda sudah terkirim. Pengurus akan segera menindaklanjuti.';
+        } catch (PDOException $e) { $pesan='Pesan gagal dikirim. Silakan coba lagi nanti.'; }
+    }
+}
+$alamat=konten('kontak_alamat','Jl. Dipanegara No. 1, Makassar, Sulawesi Selatan');
+$email=konten('kontak_email','ikadipa@example.com');
+$telepon=konten('kontak_telepon','0811-0000-0000');
+$jam=konten('kontak_jam','Senin – Jumat, 08.00 – 16.00 WITA');
+?>
+<?php require __DIR__.'/includes/site_header.php'; ?>
+<main class="container">
+  <div class="page-title"><div class="eyebrow">HUBUNGI KAMI</div><h1>Kontak.</h1><p class="muted">Ada pertanyaan, usulan, atau kerja sama? Kirim pesan kepada pengurus IKADIPA.</p></div>
+  <div class="kontak-grid">
+    <div class="info-list">
+      <div><small>Alamat</small><strong><?=e($alamat)?></strong></div>
+      <div><small>Email</small><strong><?=e($email)?></strong></div>
+      <div><small>Telepon / WhatsApp</small><strong><?=e($telepon)?></strong></div>
+      <div><small>Jam operasional</small><strong><?=e($jam)?></strong></div>
+    </div>
+    <div class="panel">
+      <h2 style="color:var(--navy);font-size:19px;margin:0 0 16px">Kirim pesan</h2>
+      <?php if($pesan): ?><div class="alert <?=$sukses?'':'error'?>"><?=e($pesan)?></div><?php endif; ?>
+      <form method="post">
+        <?php csrf_field(); ?>
+        <div class="form-grid">
+          <div class="form-group"><label>Nama lengkap</label><input class="field" name="nama" value="<?=e($_POST['nama']??'')?>" required></div>
+          <div class="form-group"><label>Email</label><input class="field" type="email" name="email" value="<?=e($_POST['email']??'')?>" required></div>
+          <div class="form-group full"><label>Subjek</label><input class="field" name="subjek" value="<?=e($_POST['subjek']??'')?>" placeholder="Contoh: Pertanyaan keanggotaan"></div>
+          <div class="form-group full"><label>Pesan</label><textarea class="field" name="pesan" rows="6" required><?=e($_POST['pesan']??'')?></textarea></div>
+        </div>
+        <button class="btn" style="margin-top:18px">Kirim pesan ↗</button>
+      </form>
+    </div>
+  </div>
+</main>
+<?php require __DIR__.'/includes/footer.php'; ?>
