@@ -9,10 +9,13 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     $subjek=trim($_POST['subjek']??'');$isi=trim($_POST['pesan']??'');
     if ($nama==='' || $email==='' || $isi==='' || !filter_var($email,FILTER_VALIDATE_EMAIL)) {
         $pesan='Lengkapi nama, email yang valid, dan isi pesan.';
+    } elseif (!empty($_SESSION['kontak_terakhir']) && time()-(int)$_SESSION['kontak_terakhir'] < 30) {
+        $pesan='Tunggu sekitar 30 detik sebelum mengirim pesan lagi.';
     } else {
         try {
             $st=$pdo->prepare("INSERT INTO pesan_kontak (nama,email,subjek,pesan,created_at) VALUES (?,?,?,?,NOW())");
             $st->execute([$nama,$email,$subjek,$isi]);
+            $_SESSION['kontak_terakhir']=time();
             $sukses=true;$pesan='Terima kasih! Pesan Anda sudah terkirim. Pengurus akan segera menindaklanjuti.';
         } catch (PDOException $e) { $pesan='Pesan gagal dikirim. Silakan coba lagi nanti.'; }
     }

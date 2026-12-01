@@ -24,7 +24,7 @@ if ($nama === 'Ketua Umum IKADIPA' || !$foto) {
   <div class="page-title"><div class="eyebrow">TENTANG KAMI</div><h1><?=e($judul)?></h1><p class="muted">Sepatah kata dari pengurus untuk keluarga besar alumni.</p></div>
   <div class="sambutan panel" style="padding:32px">
     <div>
-      <?php if($foto): ?><img class="foto" src="assets/uploads/<?=e($foto)?>" alt="Foto <?=e($nama)?>"><?php else: ?><div class="foto avatar" style="border-radius:18px">IKA</div><?php endif; ?>
+      <?php if($foto): ?><img class="foto" loading="lazy" decoding="async" src="assets/uploads/<?=e($foto)?>" alt="Foto <?=e($nama)?>"><?php else: ?><div class="foto avatar" style="border-radius:18px">IKA</div><?php endif; ?>
     </div>
     <div>
       <blockquote class="prose"><?=e($isi)?></blockquote>

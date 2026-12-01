@@ -23,7 +23,7 @@ try {
       <div class="eyebrow" style="margin-top:20px">ARTIKEL · <?=e(tanggal_id($artikel['created_at']))?></div>
       <h1><?=e($artikel['judul'])?></h1>
       <p class="muted">Oleh <?=e($artikel['penulis']?:'IKADIPA')?></p>
-      <?php if($artikel['gambar']): ?><img class="article-img" src="assets/uploads/<?=e($artikel['gambar'])?>" alt="<?=e($artikel['judul'])?>"><?php endif; ?>
+      <?php if($artikel['gambar']): ?><img class="article-img" loading="lazy" decoding="async" src="assets/uploads/<?=e($artikel['gambar'])?>" alt="<?=e($artikel['judul'])?>"><?php endif; ?>
       <div class="isi prose"><?=e($artikel['isi'])?></div>
     </article>
   <?php elseif($id): ?>
@@ -37,7 +37,7 @@ try {
       <div class="content-grid">
         <?php foreach($posts as $p): ?>
           <article class="content-card">
-            <div class="card-media"><?php if($p['gambar']): ?><img src="assets/uploads/<?=e($p['gambar'])?>" alt="<?=e($p['judul'])?>"><?php else: ?>✎<?php endif; ?></div>
+            <div class="card-media"><?php if($p['gambar']): ?><img loading="lazy" decoding="async" src="assets/uploads/<?=e($p['gambar'])?>" alt="<?=e($p['judul'])?>"><?php else: ?>✎<?php endif; ?></div>
             <div class="card-body">
               <h3><?=e($p['judul'])?></h3>
               <p><?=e(ringkas($p['ringkasan']?:$p['isi'],135))?></p>

@@ -103,3 +103,25 @@ Statistik kunjungan web.
 Catatan instalasi di mesin ini: MySQL Laragon berjalan di port 4400,
 maka config/database.php memakai DB_HOST = 127.0.0.1:4400. Sesuaikan
 kembali jika port database berbeda.
+
+============================================================
+F. OPTIMASI (KECEPATAN, SEO, DATABASE, KEAMANAN)
+============================================================
+- .htaccess: gzip/deflate, cache statis 1 bulan untuk CSS/JS/gambar,
+  header keamanan (nosniff, X-Frame-Options, Referrer-Policy,
+  Permissions-Policy), blokir folder .git dan file sensitif.
+- assets/uploads/.htaccess: matikan engine PHP dan blokir file .php
+  di folder upload.
+- Font Google dimuat non-blocking (preload + media=print/onload),
+  JS dimuat dengan defer, gambar konten memakai loading="lazy".
+- SEO: meta description, canonical, Open Graph, JSON-LD Organization,
+  favicon, robots.txt, dan sitemap.php (URL mengikuti host yang
+  diakses). Ganti tautan Sitemap di robots.txt dengan domain produksi
+  saat dipasang online.
+- Query statistik memakai rentang tanggal agar indeks terpakai.
+- Indeks database ditambahkan pada kolom yang sering dipakai:
+  alumni(status_verifikasi, created_at, jurusan_id), blog(created_at),
+  agenda(tanggal_mulai), pengumuman(created_at), galeri(tipe),
+  lowker(deadline), pesan_kontak(created_at, dibaca),
+  kunjungan(halaman), struktur_organisasi(urutan).
+- Form kontak dibatasi satu pesan per 30 detik per sesi.

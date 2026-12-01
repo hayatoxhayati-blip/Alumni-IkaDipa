@@ -1,4 +1,8 @@
 <?php
+// Kompresi respons HTML/CSS/JSON bila browser mendukungnya.
+if (PHP_SAPI !== 'cli' && !headers_sent() && function_exists('ob_gzhandler')) {
+    ob_start('ob_gzhandler');
+}
 if (session_status() === PHP_SESSION_NONE) {
     $https = !empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off';
     if (PHP_VERSION_ID >= 70300) {

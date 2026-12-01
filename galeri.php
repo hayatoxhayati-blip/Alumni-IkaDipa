@@ -31,7 +31,7 @@ function embed_video($url) {
         <article class="gallery-item">
           <div class="frame">
             <?php if($t==='foto'): ?>
-              <?php if($g['file']): ?><a href="assets/uploads/<?=e($g['file'])?>" target="_blank" rel="noopener"><img src="assets/uploads/<?=e($g['file'])?>" alt="<?=e($g['judul'])?>"></a><?php else: ?><span>▣</span><?php endif; ?>
+              <?php if($g['file']): ?><a href="assets/uploads/<?=e($g['file'])?>" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/uploads/<?=e($g['file'])?>" alt="<?=e($g['judul'])?>"></a><?php else: ?><span>▣</span><?php endif; ?>
             <?php else: ?>
               <?php if($g['file']): ?>
                 <?php if(str_contains($g['file'],'://')): ?><iframe src="<?=e(embed_video($g['file']))?>" title="<?=e($g['judul'])?>" allowfullscreen loading="lazy"></iframe><?php else: ?><video src="assets/uploads/<?=e($g['file'])?>" controls></video><?php endif; ?>

@@ -4,11 +4,12 @@ $page_title='Statistik Kunjungan';$base='';$active='statistik';
 require __DIR__.'/includes/header.php';
 try {
     $total=(int)$pdo->query("SELECT COUNT(*) FROM kunjungan")->fetchColumn();
-    $hari_ini=(int)$pdo->query("SELECT COUNT(*) FROM kunjungan WHERE DATE(created_at)=CURDATE()")->fetchColumn();
-    $bulan_ini=(int)$pdo->query("SELECT COUNT(*) FROM kunjungan WHERE YEAR(created_at)=YEAR(CURDATE()) AND MONTH(created_at)=MONTH(CURDATE())")->fetchColumn();
+    $hari_ini=(int)$pdo->query("SELECT COUNT(*) FROM kunjungan WHERE created_at >= CURDATE() AND created_at < CURDATE() + INTERVAL 1 DAY")->fetchColumn();
+    $awal_bulan="DATE_FORMAT(CURDATE(),'%Y-%m-01')";
+    $bulan_ini=(int)$pdo->query("SELECT COUNT(*) FROM kunjungan WHERE created_at >= $awal_bulan AND created_at < $awal_bulan + INTERVAL 1 MONTH")->fetchColumn();
     $unip=(int)$pdo->query("SELECT COUNT(DISTINCT ip) FROM kunjungan")->fetchColumn();
     $populer=$pdo->query("SELECT halaman, COUNT(*) AS n FROM kunjungan GROUP BY halaman ORDER BY n DESC LIMIT 5")->fetchAll();
-    $mentah=$pdo->query("SELECT DATE(created_at) AS tgl, COUNT(*) AS n FROM kunjungan WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY) GROUP BY DATE(created_at)")->fetchAll();
+    $mentah=$pdo->query("SELECT DATE(created_at) AS tgl, COUNT(*) AS n FROM kunjungan WHERE created_at >= CURDATE() - INTERVAL 6 DAY GROUP BY DATE(created_at)")->fetchAll();
 } catch (PDOException $e) { $total=$hari_ini=$bulan_ini=$unip=0;$populer=[];$mentah=[]; }
 $peta=[];foreach($mentah as $m){$peta[$m['tgl']]=(int)$m['n'];}
 $grafik=[];$maks=1;

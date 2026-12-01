@@ -15,7 +15,7 @@ try {
     <div class="struktur-grid">
       <?php foreach($pengurus as $p): ?>
         <article class="struktur-card">
-          <?php if($p['foto']): ?><img src="assets/uploads/<?=e($p['foto'])?>" alt="Foto <?=e($p['nama'])?>"><?php else: ?><div class="avatar"><span><?=e(strtoupper(substr($p['nama'],0,1)))?></span></div><?php endif; ?>
+          <?php if($p['foto']): ?><img loading="lazy" decoding="async" src="assets/uploads/<?=e($p['foto'])?>" alt="Foto <?=e($p['nama'])?>"><?php else: ?><div class="avatar"><span><?=e(strtoupper(substr($p['nama'],0,1)))?></span></div><?php endif; ?>
           <div class="info"><strong><?=e($p['nama'])?></strong><small><?=e($p['jabatan'])?></small></div>
         </article>
       <?php endforeach; ?>
