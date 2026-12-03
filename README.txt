@@ -125,3 +125,18 @@ F. OPTIMASI (KECEPATAN, SEO, DATABASE, KEAMANAN)
   lowker(deadline), pesan_kontak(created_at, dibaca),
   kunjungan(halaman), struktur_organisasi(urutan).
 - Form kontak dibatasi satu pesan per 30 detik per sesi.
+
+============================================================
+G. HUBUNGI ADMIN LEWAT WHATSAPP
+============================================================
+- Tombol mengambang "Chat Admin" muncul di semua halaman publik.
+- Halaman Kontak juga memuat tautan WhatsApp di daftar kontak dan
+  tombol "Chat via WhatsApp".
+- Nomor dan pesan awal diatur di dashboard admin:
+  KONTEN WEBSITE -> Konten website -> tab Info Kontak
+  (kolom "Nomor WhatsApp admin" dan "Pesan awal saat klik tombol
+  WhatsApp").
+- Nomor bisa ditulis bebas (contoh 0812-3456-7890, +62..., atau
+  62812...); sistem otomatis mengubahnya ke format wa.me/62...
+- Sebelum dipakai, ganti nomor contoh 0811-0000-0000 dengan nomor
+  admin yang sebenarnya.

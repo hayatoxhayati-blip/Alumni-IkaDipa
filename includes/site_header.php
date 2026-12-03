@@ -57,3 +57,4 @@ $tentang_aktif = in_array($active, ['tentang', 'sambutan', 'struktur'], true);
     </nav>
   </div>
 </header>
+<?php require __DIR__ . '/wa_float.php'; ?>

@@ -31,6 +31,8 @@ $konfigurasi = [
             'kontak_email'   => ['label'=>'Email','type'=>'text'],
             'kontak_telepon' => ['label'=>'Telepon / WhatsApp','type'=>'text'],
             'kontak_jam'     => ['label'=>'Jam operasional','type'=>'text'],
+            'kontak_whatsapp'=> ['label'=>'Nomor WhatsApp admin (contoh: 0812-3456-7890)','type'=>'text'],
+            'kontak_wa_pesan' => ['label'=>'Pesan awal saat klik tombol WhatsApp','type'=>'text'],
         ],
     ],
     'struktur' => [

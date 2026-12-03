@@ -12,7 +12,12 @@ if (!function_exists('ikadipa_pastikan_tabel')) {
 
         try {
             $ada = $pdo->query("SHOW TABLES LIKE 'kunjungan'")->fetchColumn();
-            if ($ada) { $done = true; return; }
+            if ($ada) {
+                // Tabel sudah ada: tetap pastikan kunci konten baru tersedia.
+                ikadipa_contoh_konten($pdo);
+                $done = true;
+                return;
+            }
 
             $sql = [
                 "CREATE TABLE IF NOT EXISTS konten (
@@ -118,7 +123,9 @@ INSERT IGNORE INTO konten (kunci,judul,isi) VALUES
  ('kontak_alamat','Alamat','Jl. Dipanegara No. 1, Makassar, Sulawesi Selatan'),
  ('kontak_email','Email','ikadipa@example.com'),
  ('kontak_telepon','Telepon / WhatsApp','0811-0000-0000'),
- ('kontak_jam','Jam operasional','Senin – Jumat, 08.00 – 16.00 WITA');
+ ('kontak_jam','Jam operasional','Senin – Jumat, 08.00 – 16.00 WITA'),
+ ('kontak_whatsapp','Nomor WhatsApp admin','0811-0000-0000'),
+ ('kontak_wa_pesan','Pesan awal WhatsApp','Halo Admin IKADIPA, saya ingin bertanya...');
 SQL;
             $pdo->exec($awal);
             if (!(int)$pdo->query("SELECT COUNT(*) FROM struktur_organisasi")->fetchColumn()) {

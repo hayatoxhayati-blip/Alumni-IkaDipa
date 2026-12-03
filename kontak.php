@@ -24,6 +24,7 @@ $alamat=konten('kontak_alamat','Jl. Dipanegara No. 1, Makassar, Sulawesi Selatan
 $email=konten('kontak_email','ikadipa@example.com');
 $telepon=konten('kontak_telepon','0811-0000-0000');
 $jam=konten('kontak_jam','Senin – Jumat, 08.00 – 16.00 WITA');
+$wa_tautan=wa_admin_link();
 ?>
 <?php require __DIR__.'/includes/site_header.php'; ?>
 <main class="container">
@@ -32,7 +33,8 @@ $jam=konten('kontak_jam','Senin – Jumat, 08.00 – 16.00 WITA');
     <div class="info-list">
       <div><small>Alamat</small><strong><?=e($alamat)?></strong></div>
       <div><small>Email</small><strong><?=e($email)?></strong></div>
-      <div><small>Telepon / WhatsApp</small><strong><?=e($telepon)?></strong></div>
+      <div><small>Telepon</small><strong><?=e($telepon)?></strong></div>
+      <div><small>WhatsApp</small><strong><?php if($wa_tautan): ?><a class="text-link" href="<?=e($wa_tautan)?>" target="_blank" rel="noopener">Chat admin sekarang ↗</a><?php else: ?>Belum diatur<?php endif; ?></strong></div>
       <div><small>Jam operasional</small><strong><?=e($jam)?></strong></div>
     </div>
     <div class="panel">
@@ -47,6 +49,7 @@ $jam=konten('kontak_jam','Senin – Jumat, 08.00 – 16.00 WITA');
           <div class="form-group full"><label>Pesan</label><textarea class="field" name="pesan" rows="6" required><?=e($_POST['pesan']??'')?></textarea></div>
         </div>
         <button class="btn" style="margin-top:18px">Kirim pesan ↗</button>
+        <?php if($wa_tautan): ?><a class="btn btn-light" style="margin-top:18px" href="<?=e($wa_tautan)?>" target="_blank" rel="noopener">Chat via WhatsApp ↗</a><?php endif; ?>
       </form>
     </div>
   </div>

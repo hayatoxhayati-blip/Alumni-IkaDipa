@@ -200,3 +200,31 @@ function catat_kunjungan() {
         // Statistik tidak boleh mengganggu halaman utama.
     }
 }
+
+/* ---------- WhatsApp ---------- */
+/** Ubah nomor lokal/format apa pun menjadi tautan wa.me yang valid. */
+function wa_link($nomor, $pesan = '') {
+    $nomor = preg_replace('/\D+/', '', (string)$nomor);
+    if ($nomor === '') return '';
+    if (strpos($nomor, '62') === 0) {
+        // sudah format internasional
+    } elseif (strpos($nomor, '0') === 0) {
+        $nomor = '62' . substr($nomor, 1);
+    } elseif (strlen($nomor) <= 9) {
+        $nomor = '62' . $nomor;
+    }
+    if (strlen($nomor) < 9 || strlen($nomor) > 15) return '';
+    $tautan = 'https://wa.me/' . $nomor;
+    $pesan = trim((string)$pesan);
+    if ($pesan !== '') $tautan .= '?text=' . rawurlencode($pesan);
+    return $tautan;
+}
+
+/** Tautan chat ke nomor WhatsApp admin yang diatur di menu Info Kontak. */
+function wa_admin_link($pesan = null) {
+    $nomor = konten('kontak_whatsapp', '');
+    if ($pesan === null) {
+        $pesan = konten('kontak_wa_pesan', 'Halo Admin IKADIPA, saya ingin bertanya...');
+    }
+    return wa_link($nomor, $pesan);
+}
