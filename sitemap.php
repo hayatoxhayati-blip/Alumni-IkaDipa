@@ -18,6 +18,7 @@ $halaman = [
     ['kontak.php', 'monthly', '0.5'],
     ['statistik.php', 'weekly', '0.4'],
     ['alumni/index.php', 'weekly', '0.9'],
+    ['update-alumni.php', 'monthly', '0.7'],
 ];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

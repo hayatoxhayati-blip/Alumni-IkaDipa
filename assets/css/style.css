@@ -293,9 +293,9 @@ textarea.field { min-height: 120px; resize: vertical; }
     border-bottom: 1px solid rgba(18,49,63,.08);
     box-shadow: 0 6px 24px rgba(18,49,63,.05);
 }
-.header-inner { position: relative; gap: 18px; width: min(1320px, calc(100% - 48px)); }
+.header-inner { position: relative; gap: 18px; width: min(1400px, calc(100% - 36px)); }
 .site-header .brand { flex-shrink: 0; gap: 11px; }
-.site-header .brand-logo { width: 108px; height: 50px; }
+.site-header .brand-logo { width: 104px; height: 48px; }
 .site-header .brand-caption strong {
     font-size: 15px;
     letter-spacing: .4px;
@@ -307,9 +307,9 @@ textarea.field { min-height: 120px; resize: vertical; }
 .main-nav {
     display: flex;
     align-items: center;
-    gap: clamp(7px, 0.95vw, 14px);
+    gap: clamp(6px, 0.8vw, 10px);
     margin-left: auto;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: #405861;
 }
@@ -476,7 +476,7 @@ textarea.field { min-height: 120px; resize: vertical; }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 1320px) {
+@media (max-width: 1500px) {
     .nav-toggle { display: inline-flex; }
     .main-nav {
         display: none;

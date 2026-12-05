@@ -83,8 +83,13 @@ tersedia; laporan mendukung cetak dari browser.
 E. MENU WEBSITE TAMBAHAN (DI BERANDA)
 ============================================================
 Menu publik: Tentang Kami (Sambutan, Struktur Kepengurusan), Blog,
-Agenda, Pengumuman, Galeri (Foto & Video), Info Lowker, Kontak, dan
-Statistik kunjungan web.
+Agenda, Pengumuman, Galeri (Foto & Video), Info Lowker, Kontak,
+Update Data Alumni, dan Statistik kunjungan web.
+
+"Update Data Alumni" (update-alumni.php) memungkinkan alumni mengubah
+data sendiri setelah verifikasi NIM + email yang terdaftar. NIM tidak
+bisa diubah, status verifikasi tidak berubah, dan semua input memakai
+CSRF. Foto profil bisa diganti (JPG/PNG/WEBP, maks 2 MB).
 
 - Tabel-tabel pendukung (konten, struktur_organisasi, blog, agenda,
   pengumuman, galeri, lowker, pesan_kontak, kunjungan) dibuat otomatis

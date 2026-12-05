@@ -10,6 +10,7 @@ catat_kunjungan();
 $nav_links = [
     'beranda'    => ['Beranda',          'index.php'],
     'alumni'     => ['Direktori Alumni', 'alumni/index.php'],
+    'update'     => ['Update Data Alumni', 'update-alumni.php'],
     'blog'       => ['Blog',             'blog.php'],
     'agenda'     => ['Agenda',           'agenda.php'],
     'pengumuman' => ['Pengumuman',       'pengumuman.php'],
@@ -37,6 +38,7 @@ $tentang_aktif = in_array($active, ['tentang', 'sambutan', 'struktur'], true);
     <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
       <a class="nav-link <?= $active === 'beranda' ? 'aktif' : '' ?>" href="<?= e($base . $nav_links['beranda'][1]) ?>">Beranda</a>
       <a class="nav-link <?= $active === 'alumni' ? 'aktif' : '' ?>" href="<?= e($base . $nav_links['alumni'][1]) ?>">Direktori Alumni</a>
+      <a class="nav-link <?= $active === 'update' ? 'aktif' : '' ?>" href="<?= e($base . $nav_links['update'][1]) ?>">Update Data Alumni</a>
 
       <div class="nav-item <?= $tentang_aktif ? 'aktif' : '' ?>">
         <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="submenuTentang">
