@@ -25,6 +25,7 @@ $email=konten('kontak_email','ikadipa@example.com');
 $telepon=konten('kontak_telepon','0811-0000-0000');
 $jam=konten('kontak_jam','Senin – Jumat, 08.00 – 16.00 WITA');
 $wa_tautan=wa_admin_link();
+$ig=konten('medsos_instagram','');$fb=konten('medsos_facebook','');$tt=konten('medsos_tiktok','');
 ?>
 <?php require __DIR__.'/includes/site_header.php'; ?>
 <main class="container">
@@ -35,6 +36,7 @@ $wa_tautan=wa_admin_link();
       <div><small>Email</small><strong><?=e($email)?></strong></div>
       <div><small>Telepon</small><strong><?=e($telepon)?></strong></div>
       <div><small>WhatsApp</small><strong><?php if($wa_tautan): ?><a class="text-link" href="<?=e($wa_tautan)?>" target="_blank" rel="noopener">Chat admin sekarang ↗</a><?php else: ?>Belum diatur<?php endif; ?></strong></div>
+      <div><small>Media sosial</small><strong><?php if($ig||$fb||$tt): ?><?php if($ig): ?><a class="text-link" href="<?=e($ig)?>" target="_blank" rel="noopener">Instagram ↗</a><?php endif; ?><?php if($fb): ?> · <a class="text-link" href="<?=e($fb)?>" target="_blank" rel="noopener">Facebook ↗</a><?php endif; ?><?php if($tt): ?> · <a class="text-link" href="<?=e($tt)?>" target="_blank" rel="noopener">TikTok ↗</a><?php endif; ?><?php else: ?>Belum diatur<?php endif; ?></strong></div>
       <div><small>Jam operasional</small><strong><?=e($jam)?></strong></div>
     </div>
     <div class="panel">

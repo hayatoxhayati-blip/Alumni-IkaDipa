@@ -558,3 +558,25 @@ textarea.field { min-height: 120px; resize: vertical; }
 }
 @media print { .wa-float { display: none !important; } }
 
+/* =================== Ikon media sosial di footer =================== */
+.social-links { display: inline-flex; align-items: center; gap: 8px; }
+.social-label { margin-right: 2px; font-size: 11px; color: var(--muted); }
+.social-link {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: #5c6f77;
+    transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.social-link svg { width: 16px; height: 16px; fill: currentColor; }
+.social-link:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(18,49,63,.12); color: #fff; }
+.social-ig:hover { background: linear-gradient(135deg, #f9ce34, #ee2a7b 55%, #6228d7); }
+.social-fb:hover { background: #1877f2; }
+.social-tt:hover { background: #111827; }
+.social-link:focus-visible { outline: 3px solid rgba(126,157,140,.5); outline-offset: 2px; }
+@media (max-width: 650px) { .social-links { margin: 4px 0; } .social-label { display: none; } }
+

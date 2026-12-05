@@ -125,7 +125,10 @@ INSERT IGNORE INTO konten (kunci,judul,isi) VALUES
  ('kontak_telepon','Telepon / WhatsApp','0811-0000-0000'),
  ('kontak_jam','Jam operasional','Senin – Jumat, 08.00 – 16.00 WITA'),
  ('kontak_whatsapp','Nomor WhatsApp admin','0811-0000-0000'),
- ('kontak_wa_pesan','Pesan awal WhatsApp','Halo Admin IKADIPA, saya ingin bertanya...');
+ ('kontak_wa_pesan','Pesan awal WhatsApp','Halo Admin IKADIPA, saya ingin bertanya...'),
+ ('medsos_instagram','Link Instagram IKADIPA','https://instagram.com/ikadipa'),
+ ('medsos_facebook','Link Facebook IKADIPA','https://facebook.com/ikadipa'),
+ ('medsos_tiktok','Link TikTok IKADIPA','https://www.tiktok.com/@ikadipa');
 SQL;
             $pdo->exec($awal);
             if (!(int)$pdo->query("SELECT COUNT(*) FROM struktur_organisasi")->fetchColumn()) {

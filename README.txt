@@ -140,3 +140,13 @@ G. HUBUNGI ADMIN LEWAT WHATSAPP
   62812...); sistem otomatis mengubahnya ke format wa.me/62...
 - Sebelum dipakai, ganti nomor contoh 0811-0000-0000 dengan nomor
   admin yang sebenarnya.
+
+Media sosial:
+- Ikon Instagram, Facebook, dan TikTok tampil di footer semua halaman
+  publik dan bisa diklik (target="_blank").
+- Tautan juga tampil di halaman Kontak.
+- Atur alamatnya di dashboard admin: KONTEN WEBSITE -> Info Kontak
+  (kolom "Link Instagram IKADIPA", "Link Facebook IKADIPA", dan
+  "Link TikTok IKADIPA").
+- Nilai awal masih alamat contoh (@ikadipa); ganti dengan akun resmi
+  IKADIPA. Ikon otomatis tersembunyi jika kolom dikosongkan.

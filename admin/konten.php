@@ -33,6 +33,9 @@ $konfigurasi = [
             'kontak_jam'     => ['label'=>'Jam operasional','type'=>'text'],
             'kontak_whatsapp'=> ['label'=>'Nomor WhatsApp admin (contoh: 0812-3456-7890)','type'=>'text'],
             'kontak_wa_pesan' => ['label'=>'Pesan awal saat klik tombol WhatsApp','type'=>'text'],
+            'medsos_instagram'=> ['label'=>'Link Instagram IKADIPA','type'=>'text'],
+            'medsos_facebook' => ['label'=>'Link Facebook IKADIPA','type'=>'text'],
+            'medsos_tiktok'   => ['label'=>'Link TikTok IKADIPA','type'=>'text'],
         ],
     ],
     'struktur' => [

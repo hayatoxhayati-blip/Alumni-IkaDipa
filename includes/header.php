@@ -29,6 +29,6 @@ $fonts = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&
 <link rel="preload" as="style" href="<?= $fonts ?>">
 <link rel="stylesheet" href="<?= $fonts ?>" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="<?= $fonts ?>"></noscript>
-<link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css?v=20261203a">
+<link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css?v=20261205a">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"IKADIPA - Ikatan Alumni STMIK Dipanegara","url":"<?= e($scheme.'://'.$host.$base) ?>","description":"Komunitas alumni STMIK Dipanegara"}</script>
 </head><body>
